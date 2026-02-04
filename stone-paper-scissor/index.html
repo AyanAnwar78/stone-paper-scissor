@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-color: black; color: green; display: flex; justify-content: center; align-content: center;">
+    <div style="display:flex; flex-direction: column; justify-content: center; background-color: white; padding:0 60px;">
+        <h1 style="text-align: center;">Game Start</h1>
+        <div style="display: flex; justify-content: center;">
+            <img src="./boxing-glove.gif" height="90px" width="130px" />
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-top: 20px; gap: 10px;">
+            <button onclick="funbtn1()" id="btn1"><img src="./motivation.png" height="40px" width="40px" alt=" Stone"></button>
+            <button onclick="funbtn2()" id="btn2"><img src="./hand-paper.png" height="40px" width="40px" alt="Paper"></button>
+            <button onclick="funbtn3()" id="btn3"><img src="./scissors.png" height="40px" width="40px" alt="Scissor"></button>
+        </div>
+
+        <div>
+            <p id="user"> </p>
+            <p id="bot"> </p>
+            <p id="result"> </p>
+        </div>
+    </div>
+</body>
+
+<script>
+    let user = document.getElementById("user");
+    let bot = document.getElementById("bot");
+    let result = document.getElementById("result");
+
+    function fn(choose) {
+        let ch = ["stone", "paper", "scissor"];
+        let botChoose = Math.floor(Math.random() * 3);
+
+        let botChoose1 = ch[botChoose];
+
+        user.innerHTML = "You: " + choose;
+        bot.innerHTML = "Bot: " + botChoose1;
+
+        if (choose === botChoose1) {
+            result.innerHTML = "Result: Draw";
+        }else if(
+            (choose === "stone" && botChoose1 === "scissor") || (choose === "paper" && botChoose1 === "stone") ||
+            (choose === "scissor" && botChoose1 === "paper")){
+            result.innerHTML = "Result: You Win";
+        }else{
+            result.innerHTML = "Result: Bot Wins";
+        }
+    }
+
+    function funbtn1(){ 
+        fn("stone"); 
+    }
+    function funbtn2(){ 
+        fn("paper"); 
+    }
+    function funbtn3() {
+        fn("scissor"); 
+    }
+</script>
+
+
